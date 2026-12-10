@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015800-963F-LabelleTodaNumeratorUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathfrak g$ be a split semisimple Lie algebra over $\\mathbb Q$ with simple roots $\\alpha_1,\\ldots,\\alpha_r$. For $\\alpha=\\sum_i a_i\\alpha_i$ with $a_i\\in\\mathbb N$, put $d_i=(\\alpha_i,\\alpha_i)/2$ and\n$$\n(q)_\\alpha=\\prod_{i=1}^r\\prod_{j=1}^{a_i}(1-q^{d_i j}).\n$$\nDefine $\\mathfrak J_0=1$ and, for $\\alpha\\ne 0$, define the rational function $\\mathfrak J_\\alpha$ by\n$$\n\\mathfrak J_\\alpha(q)=\n\\frac{1}{1-q^{(\\alpha,\\alpha)/2}}\n\\sum_{0\\le\\beta<\\alpha}\n\\frac{q^{(\\beta,\\beta)/2}}{(q)_{\\alpha-\\beta}}\\,\\mathfrak J_\\beta(q).\n$$\n\nConjecture 7.3 asserts that for every such $\\mathfrak g$ and every $\\alpha$, the polynomial $(q)_\\alpha^2\\mathfrak J_\\alpha(q)$ is unimodal. Its coefficients, from degree zero through its degree, must weakly increase up to some index and weakly decrease thereafter.",
+          "title": "Labelle’s Toda numerator unimodality conjecture",
+          "value": "Theorem 1.1 gives an integral numerator and §1 records its palindromicity. The conjecture concerns the order of its coefficients. In type $A$, the proposed geometric interpretation in Conjecture 6.1 would imply unimodality by hard Lefschetz."
+        },
+        "zh": {
+          "statement": "设 $\\mathfrak g$ 是 $\\mathbb Q$ 上的分裂半单李代数，单根为 $\\alpha_1,\\ldots,\\alpha_r$。对 $\\alpha=\\sum_i a_i\\alpha_i$（$a_i\\in\\mathbb N$），令 $d_i=(\\alpha_i,\\alpha_i)/2$，并令\n$$\n(q)_\\alpha=\\prod_{i=1}^r\\prod_{j=1}^{a_i}(1-q^{d_i j}).\n$$\n定义 $\\mathfrak J_0=1$。当 $\\alpha\\ne 0$ 时，由下式递推定义有理函数 $\\mathfrak J_\\alpha$。\n$$\n\\mathfrak J_\\alpha(q)=\n\\frac{1}{1-q^{(\\alpha,\\alpha)/2}}\n\\sum_{0\\le\\beta<\\alpha}\n\\frac{q^{(\\beta,\\beta)/2}}{(q)_{\\alpha-\\beta}}\\,\\mathfrak J_\\beta(q).\n$$\n\n猜想 7.3 断言，对任意这样的 $\\mathfrak g$ 和任意 $\\alpha$，多项式 $(q)_\\alpha^2\\mathfrak J_\\alpha(q)$ 都是单峰的。也就是说，从零次项到最高次项的系数应当先弱递增至某个下标，再弱递减。",
+          "title": "Labelle 的 Toda 本征函数分子单峰性猜想",
+          "value": "原文定理 1.1 给出整系数分子，第 1 节指出其系数呈回文对称。猜想进一步要求系数满足峰值两侧的单调性。在 $A$ 型，猜想 6.1 提出的几何解释将通过硬 Lefschetz 定理推出单峰性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antoine Labelle"
+        ],
+        "locator": "arXiv:2502.10655v3, §7, p. 21, Conjecture 7.3. The setup and recursion are in §1, p. 1, Definition 1.1 and equation (2).",
+        "path": "README.md",
+        "prior_credit": "Antoine Labelle posed Conjecture 7.3. The cited TrureTuring theorem refutes the all-types claim in type C₂ at α = 2α₁ + 2α₂, with α₁ short. The coefficients in degrees 2, 3 and 4 are 3, 2 and 5.",
+        "revision": "0ad586b465fcb8e46db4e720fd1c5ec35d20c396",
+        "sha256": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c"
+      },
+      "state": "preparing",
+      "target_digest": "1ab99b8abf3c5700a1913f143465ba4c6bdb20f1ef6a2cf3ec2e97ca4fe26549"
+    }
+  }
 }
