@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank zero gives empty root data and only the zero coordinate vector. Nonnegative vectors may also have some or all coordinates zero.",
+      "clause": "finite-type-domain",
+      "conclusion": "All finite Dynkin types, including disconnected diagrams and nonsimply laced types, are within the quantifier for the specialized Toda numerator.",
+      "definitions": "By the finite-type Cartan matrix classification the integer diagonal, off-diagonal and zero conditions with a positive definite symmetrization encode the root data of split semisimple Lie algebras. The Gram entry is d_i times the corresponding Cartan entry.",
+      "dependencies": "Paper p. 1 supplies the Lie algebra, positive root lattice and Cartan convention. The standard finite-type Cartan matrix classification yields the mathematical correspondence.",
+      "hypotheses": "Positive integer root-length factors, symmetry, positive definiteness and normalization of shortest roots are all present. Evenness of the integral Gram quadratic form follows from its even diagonal and symmetry.",
+      "nonvacuity": "Type A1 has Cartan matrix (2), Gram matrix (2), and d=1. The registered C2 example has d=(1,2) and satisfies all stated fields.",
+      "quantifiers": "The final universal binder ranges over every natural rank, every Cartan datum of that rank and every nonnegative integral simple-root coordinate vector.",
+      "scope_and_credit": "Labelle’s setup on p. 1 and Conjecture 7.3 apply to all finite types. The use of Cartan data is an equivalent root-coordinate presentation for this root-lattice recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex satisfies the condition by reflexive reachability and has d=1. At rank zero the quantifier over vertices is empty.",
+      "clause": "component-normalization",
+      "conclusion": "The normalized Gram form makes each exponent in the fermionic recursion the exact integer half of a squared length.",
+      "definitions": "A Dynkin component is the connected component of the graph from nonzero Cartan entries. The diagonal Gram entry 2d_i is the squared length.",
+      "dependencies": "The normalization follows paper p. 1 and the archived convention, where d_i=(alpha_i,alpha_i)/2. The finite-type Cartan classification identifies the connected components.",
+      "hypotheses": "All d_i are positive integers, the Gram matrix is symmetric and G_ij=d_i C_ij. The reachable d_j=1 condition selects the usual short-root normalization.",
+      "nonvacuity": "The fixed C2 datum has one short and one long simple root connected by an edge. The short vertex has diagonal Gram entry 2.",
+      "quantifiers": "For every index there is a reachable index of length factor one. The condition is imposed component by component at all ranks.",
+      "scope_and_credit": "The frozen manuscript spells out squared length 2, the standard normalization implicit in the source and its integer d_i convention. This supports the full finite-type question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a_i=0, its product is empty and equals one. At alpha=0 all factors are empty so the total product equals one.",
+      "clause": "pochhammer-product",
+      "conclusion": "The product equals the source Pochhammer factor used both in the recursion denominator and in the squared numerator multiplier.",
+      "definitions": "Lean uses the index j from zero through a_i minus one, with exponent d_i*(j+1). RatFunc.X is the same indeterminate q.",
+      "dependencies": "Definition 1.1, p. 1, specifies precisely this product. The finite product and shifted range in Lean reproduce the two displayed bounds.",
+      "hypotheses": "Each d_i is positive by the Cartan datum field, and all coordinates belong to the naturals. The resulting factor is defined in the rational function field.",
+      "nonvacuity": "In the rational-function field the factors for positive exponents are nonzero, because the indeterminate has no positive power identically equal to one.",
+      "quantifiers": "The factor product runs over every simple-root index and over each integer j from one through that coordinate.",
+      "scope_and_credit": "The Pochhammer notation and its role come from Labelle’s definition. Both the frozen target and fixed upstream use the same factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coordinate vector is assigned J_0=1 before dividing by the self-term factor. The beta=0 summand is included for every nonzero alpha.",
+      "clause": "fermionic-recursion",
+      "conclusion": "For nonzero alpha the reciprocal of 1 minus q to the half-norm multiplies the sum of q to the half-norm of beta divided by its Pochhammer factor, times J_beta.",
+      "definitions": "The Gram double sum divided by two is the integer exponent. The coordinatewise truncated subtraction is the actual difference on the bounded summation domain.",
+      "dependencies": "This is equation (2) of Definition 1.1 on p. 1, obtained by isolating the self-term in equation (1). Both Lean definitions use integer powers in RatFunc Q.",
+      "hypotheses": "Positive definiteness makes the nonzero-alpha exponent positive. Evenness makes division by two exact. The coordinate bounds give strictly smaller total height.",
+      "nonvacuity": "The base case and strict decrease of total natural coordinate height determine a rational function for every vector. Each recursive denominator is nonzero.",
+      "quantifiers": "For each nonzero alpha, the finite sum enumerates every coordinate vector beta bounded by alpha with at least one strictly smaller coordinate.",
+      "scope_and_credit": "The recursive equation is the one defined by Antoine Labelle. It applies independently of the type-A Toda recursion and the geometric conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For alpha=0 the outer base branch returns one. For a simple root alpha, the only strict predecessor is the zero coordinate vector.",
+      "clause": "strict-order",
+      "conclusion": "Every summand with beta strictly below alpha appears exactly once, and the omitted self-term is assigned zero in the finite sum.",
+      "definitions": "Fintype.piFinset realizes the coordinate box, the pointwise order beta ≤ alpha realizes its upper bound, and beta ≠ alpha realizes its strictness.",
+      "dependencies": "Paper p. 1 defines the root-lattice partial order by sums of positive roots. In simple-root coordinates this coincides with componentwise comparison.",
+      "hypotheses": "Natural coordinate values enforce nonnegativity. The termination argument witnesses a strictly smaller coordinate along with weak inequalities in all others.",
+      "nonvacuity": "For any nonzero alpha, the zero vector belongs to the bounded box and differs from alpha, so the recursive summation domain is inhabited.",
+      "quantifiers": "Every coordinate of beta ranges from zero through the corresponding alpha coordinate, with the self-vector excluded in the branch condition.",
+      "scope_and_credit": "This is the strict order in the source recursion (2) and its Lean implementation, with all finite root-system components included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At alpha=0 the factor is one and the function is one, so the numerator is the constant polynomial one. Rank zero reduces to this case.",
+      "clause": "numerator",
+      "conclusion": "The existence of a polynomial with this equality together with Unimodal states the original positive conjecture in its full all-types scope.",
+      "definitions": "The polynomial image under the canonical algebraMap from Q[X] into RatFunc Q is equal to qFactor D alpha squared times J D alpha.",
+      "dependencies": "Theorem 1.1 on p. 2 establishes polynomiality in Z[q]. Conjecture 7.3 on p. 21 asks for unimodality and uses that numerator.",
+      "hypotheses": "The paper has already proved integrality of this numerator by Theorem 1.1. The rational polynomial carrier is sufficient for unimodality under the exact image equality.",
+      "nonvacuity": "The canonical map of rational polynomials into their fraction field is injective. The numerator, whose existence is supplied by Theorem 1.1, is uniquely specified.",
+      "quantifiers": "The proposition universally quantifies over rank, normalized finite-type datum and alpha, then requires a polynomial for each such choice.",
+      "scope_and_credit": "The source conjecture is Labelle’s. The existing fixed TrureTuring result is a later refutation of the universal claim and belongs to prior-solution credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a constant polynomial m=0 makes both inequalities vacuous. Equal adjacent coefficients are permitted, and coefficients beyond the polynomial degree are excluded.",
+      "clause": "unimodality",
+      "conclusion": "All adjacent comparisons before m are weakly increasing and all adjacent comparisons from m through degree minus one are weakly decreasing.",
+      "definitions": "Polynomial.coeff extracts each coefficient in order of degree. The first inequality is coeff i ≤ coeff (i+1) and the second reverses the comparison.",
+      "dependencies": "Conjecture 7.3 on p. 21 explicitly asserts unimodality. The manuscript’s finite coefficient definition is the ordinary weak unimodality convention used in the fixed declaration.",
+      "hypotheses": "The peak can occur at either endpoint. Neither positive coefficients nor strict inequalities are required in the definition of unimodality.",
+      "nonvacuity": "The polynomial one from alpha=0 is unimodal. The fixed upstream C2 numerator has an interior strict valley at degrees 2, 3, 4 and fails the two possible peak cases.",
+      "quantifiers": "There must exist a natural peak index m at most natDegree, followed by universal adjacent-coefficient comparisons on the prescribed two finite intervals.",
+      "scope_and_credit": "The target remains the affirmative conjecture as stated by Labelle. The proposed Solution derives its negation by the recorded TrureTuring result for a finite-type C2 datum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e6c7f52bceb80d9c18dbd95dbf9e860a3f7fe627a984bbd2f2a575d33dcb5155",
+  "repository": "lean4human/L4H-20261210-015800-963F-LabelleTodaNumeratorUnimodality",
+  "reviewer_operation": "site-review-6fZkrNXIJGg35lZgL9v3JJeI1yoMn-ex1HFWiZtySWs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently compared the frozen README statement and assumptions, both decoded publication languages, the original paper at pp. 1–2 and 21, and the frozen Lean target. The universal finite-type domain, component normalization, nonnegative coordinates, exact Pochhammer product, base value, strict recursion, rational-function numerator equality and every adjacent coefficient comparison are accounted for. Theorem 1.1 supplies polynomiality in the source and the injective rational-function embedding identifies the same numerator. The target is the affirmative Conjecture 7.3, for which the later fixed TrureTuring refutation is applicable. The original source poses the conjecture and separately states Conjectures 6.1, 7.1 and 7.2 and additional questions. The corresponding proof obligation in the frozen target agrees with the pinned upstream claim after replacing the local qualifiers.",
+  "source_digest": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c",
+  "target_id": "proposition"
+}

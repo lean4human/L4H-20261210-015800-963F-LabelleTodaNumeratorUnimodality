@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathfrak g$ be a split semisimple Lie algebra over $\\mathbb Q$ with simple roots $\\alpha_1,\\ldots,\\alpha_r$. For $\\alpha=\\sum_i a_i\\alpha_i$ with $a_i\\in\\mathbb N$, put $d_i=(\\alpha_i,\\alpha_i)/2$ and",
+      "id": "finite-type-domain",
+      "lean_fragment": "structure LabelleToda.CartanDatum (r : ℕ) where\n  cartan : Matrix (Fin r) (Fin r) ℤ\n  gram : Matrix (Fin r) (Fin r) ℤ\n  d : Fin r → ℕ\n  cartan_diagonal : ∀ i, cartan i i = 2\n  cartan_off_diagonal : ∀ i j, i ≠ j → cartan i j ≤ 0\n  cartan_zero : ∀ i j, cartan i j = 0 ↔ cartan j i = 0\n  gram_symmetric : ∀ i j, gram i j = gram j i\n  d_positive : ∀ i, 0 < d i\n  short_normalization : ∀ i, ∃ j,\n    (SimpleGraph.fromRel (fun i j => cartan i j ≠ 0)).Reachable i j ∧ d j = 1\n  finite_type : ∀ x : Fin r → ℚ, x ≠ 0 →\n    0 < ∑ i, ∑ j, x i * (gram i j : ℚ) * x j\n  normalized : ∀ i, gram i i = 2 * (d i : ℤ)\n  symmetrizes : ∀ i j, gram i j = (d i : ℤ) * cartan i j\n  gram_even : ∀ β : Fin r → ℤ, Even (∑ i, ∑ j, β i * gram i j * β j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Normalize the invariant form on each simple component so that short roots have squared length $2$.",
+      "id": "component-normalization",
+      "lean_fragment": "  gram_symmetric : ∀ i j, gram i j = gram j i\n  d_positive : ∀ i, 0 < d i\n  short_normalization : ∀ i, ∃ j,\n    (SimpleGraph.fromRel (fun i j => cartan i j ≠ 0)).Reachable i j ∧ d j = 1\n  finite_type : ∀ x : Fin r → ℚ, x ≠ 0 →\n    0 < ∑ i, ∑ j, x i * (gram i j : ℚ) * x j\n  normalized : ∀ i, gram i i = 2 * (d i : ℤ)\n  symmetrizes : ∀ i j, gram i j = (d i : ℤ) * cartan i j\n  gram_even : ∀ β : Fin r → ℤ, Even (∑ i, ∑ j, β i * gram i j * β j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(q)_\\alpha=\\prod_{i=1}^r\\prod_{j=1}^{a_i}(1-q^{d_i j}).\n$$",
+      "id": "pochhammer-product",
+      "lean_fragment": "noncomputable def LabelleToda.qFactor {r : ℕ} (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ) : RatFunc ℚ :=\n  ∏ i, ∏ j ∈ Finset.range (α i), (1 - RatFunc.X ^ (D.d i * (j + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\mathfrak J_0=1$ and, for $\\alpha\\ne 0$, define the rational function $\\mathfrak J_\\alpha$ by\n$$\n\\mathfrak J_\\alpha(q)=\n\\frac{1}{1-q^{(\\alpha,\\alpha)/2}}\n\\sum_{0\\le\\beta<\\alpha}\n\\frac{q^{(\\beta,\\beta)/2}}{(q)_{\\alpha-\\beta}}\\,\\mathfrak J_\\beta(q).\n$$",
+      "id": "fermionic-recursion",
+      "lean_fragment": "noncomputable def LabelleToda.quad {r : ℕ} (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ) : ℤ :=\n  (∑ i, ∑ j, (α i : ℤ) * (α j : ℤ) * D.gram i j) / 2\n\n/-- Definition 1.1, with the self-term moved to the left for nonzero α. -/\nnoncomputable def LabelleToda.J {r : ℕ} (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ) : RatFunc ℚ :=\n  by\n    classical\n    exact if α = 0 then 1 else\n      (1 - RatFunc.X ^ LabelleToda.quad D α)⁻¹ *\n      ∑ β ∈ Fintype.piFinset (fun i => Finset.range (α i + 1)),\n        if h : β ≤ α ∧ β ≠ α then\n          RatFunc.X ^ LabelleToda.quad D β / LabelleToda.qFactor D (α - β) * LabelleToda.J D β\n        else 0\ntermination_by LabelleToda.height α\ndecreasing_by\n  unfold LabelleToda.height\n  apply Finset.sum_lt_sum\n  · intro i _hi\n    exact h.1 i\n  · have hn : ∃ i, β i ≠ α i := by\n      by_contra hn\n      push Not at hn\n      exact h.2 (funext hn)\n    obtain ⟨i, hi⟩ := hn\n    exact ⟨i, Finset.mem_univ i, lt_of_le_of_ne (h.1 i) hi⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $q$ is an indeterminate. In the recursion, $0\\le\\beta<\\alpha$ means that the simple-root coordinates of $\\beta$ lie between $0$ and those of $\\alpha$ and that $\\beta\\ne\\alpha$.",
+      "id": "strict-order",
+      "lean_fragment": "      ∑ β ∈ Fintype.piFinset (fun i => Finset.range (α i + 1)),\n        if h : β ≤ α ∧ β ≠ α then\n          RatFunc.X ^ LabelleToda.quad D β / LabelleToda.qFactor D (α - β) * LabelleToda.J D β\n        else 0\ntermination_by LabelleToda.height α\ndecreasing_by\n  unfold LabelleToda.height\n  apply Finset.sum_lt_sum\n  · intro i _hi\n    exact h.1 i\n  · have hn : ∃ i, β i ≠ α i := by\n      by_contra hn\n      push Not at hn\n      exact h.2 (funext hn)\n    obtain ⟨i, hi⟩ := hn\n    exact ⟨i, Finset.mem_univ i, lt_of_le_of_ne (h.1 i) hi⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 7.3 asserts that for every such $\\mathfrak g$ and every $\\alpha$, the polynomial $(q)_\\alpha^2\\mathfrak J_\\alpha(q)$ is unimodal.",
+      "id": "numerator",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (r : ℕ) (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ),\n    ∃ p : ℚ[X],\n      algebraMap ℚ[X] (RatFunc ℚ) p = LabelleToda.qFactor D α ^ 2 * LabelleToda.J D α ∧\n      LabelleToda.Unimodal p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its coefficients, from degree zero through its degree, must weakly increase up to some index and weakly decrease thereafter.",
+      "id": "unimodality",
+      "lean_fragment": "def LabelleToda.Unimodal (p : ℚ[X]) : Prop :=\n  ∃ m : ℕ, m ≤ p.natDegree ∧\n    (∀ i, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n    ∀ i, m ≤ i → i < p.natDegree → p.coeff (i + 1) ≤ p.coeff i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ad586b465fcb8e46db4e720fd1c5ec35d20c396",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes normalized finite Cartan data, the Pochhammer product, the rational-function recursion and unimodality explicitly, then states the universal claim. The fixed cited result supplies a C2 counterexample with coefficients 3, 2 and 5 at degrees 2, 3 and 4.",
+      "credit": "Antoine Labelle poses Conjecture 7.3 in On a specialization of Toda eigenfunctions, arXiv:2502.10655v3, p. 21, dated 28 July 2026. TrureTuring supplies the finite-type C2 refutation at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "Theorem 1.1 establishes the integral numerator of the specialized Toda functions, with palindromicity recorded directly afterwards. Conjecture 7.3 asks whether the coefficient sequence has a single weak peak in all finite types. The smooth projective model proposed for type A in Conjecture 6.1 would imply its type-A restriction by hard Lefschetz.",
+      "statement": "Let $\\mathfrak g$ be a split semisimple Lie algebra over $\\mathbb Q$ with simple roots $\\alpha_1,\\ldots,\\alpha_r$. For $\\alpha=\\sum_i a_i\\alpha_i$ with $a_i\\in\\mathbb N$, put $d_i=(\\alpha_i,\\alpha_i)/2$ and\n$$\n(q)_\\alpha=\\prod_{i=1}^r\\prod_{j=1}^{a_i}(1-q^{d_i j}).\n$$\nDefine $\\mathfrak J_0=1$ and, for $\\alpha\\ne 0$, define the rational function $\\mathfrak J_\\alpha$ by\n$$\n\\mathfrak J_\\alpha(q)=\n\\frac{1}{1-q^{(\\alpha,\\alpha)/2}}\n\\sum_{0\\le\\beta<\\alpha}\n\\frac{q^{(\\beta,\\beta)/2}}{(q)_{\\alpha-\\beta}}\\,\\mathfrak J_\\beta(q).\n$$\n\nConjecture 7.3 asserts that for every such $\\mathfrak g$ and every $\\alpha$, the polynomial $(q)_\\alpha^2\\mathfrak J_\\alpha(q)$ is unimodal. Its coefficients, from degree zero through its degree, must weakly increase up to some index and weakly decrease thereafter.",
+      "title": "Labelle’s Toda numerator unimodality conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标显式给出归一化有限型 Cartan 数据、Pochhammer 乘积、有理函数递推与单峰性的定义，然后陈述全称命题。固定引用的 C₂ 反例在次数 2、3、4 的系数分别为 3、2、5，从而否证全称猜想。",
+      "credit": "原猜想归 Antoine Labelle，文献 arXiv:2502.10655v3（2026 年 7 月 28 日）第 21 页猜想 7.3。TrureTuring 固定提交 127a4c4469f9961df7d842b65d95551a569210a7 给出 C₂ 型反例。",
+      "motivation": "原文定理 1.1 证明特殊化 Toda 函数的分子为整系数多项式，随后指出其回文对称性。猜想 7.3 进一步追问所有有限型的系数序列是否具有弱单峰性。A 型的猜想 6.1 若成立，由硬 Lefschetz 定理即可推出 A 型的单峰性。",
+      "statement": "设 $\\mathfrak g$ 是 $\\mathbb Q$ 上的分裂半单李代数，单根为 $\\alpha_1,\\ldots,\\alpha_r$。对 $\\alpha=\\sum_i a_i\\alpha_i$（$a_i\\in\\mathbb N$），令 $d_i=(\\alpha_i,\\alpha_i)/2$，并令\n$$\n(q)_\\alpha=\\prod_{i=1}^r\\prod_{j=1}^{a_i}(1-q^{d_i j}).\n$$\n定义 $\\mathfrak J_0=1$。当 $\\alpha\\ne 0$ 时，由下式递推定义有理函数 $\\mathfrak J_\\alpha$。\n$$\n\\mathfrak J_\\alpha(q)=\n\\frac{1}{1-q^{(\\alpha,\\alpha)/2}}\n\\sum_{0\\le\\beta<\\alpha}\n\\frac{q^{(\\beta,\\beta)/2}}{(q)_{\\alpha-\\beta}}\\,\\mathfrak J_\\beta(q).\n$$\n\n猜想 7.3 断言，对任意这样的 $\\mathfrak g$ 和任意 $\\alpha$，多项式 $(q)_\\alpha^2\\mathfrak J_\\alpha(q)$ 都是单峰的。也就是说，从零次项到最高次项的系数应当先弱递增至某个下标，再弱递减。",
+      "title": "Labelle 的 Toda 本征函数分子单峰性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015800-963F-LabelleTodaNumeratorUnimodality",
+  "review_scope": {
+    "boundary_cases": "The rank-zero case and zero vector give numerator one. Empty Pochhammer products equal one, the self-term is excluded from nonzero recursion, and endpoint or plateau peaks satisfy the stated coefficient inequalities.",
+    "correspondence": {
+      "conclusion": "For every such datum and coordinate vector there is a rational polynomial identical to the prescribed numerator, whose coefficient sequence is weakly increasing and then weakly decreasing.",
+      "correspondence": "The source Theorem 1.1 provides integral polynomiality; the canonical embedding of Q[X] identifies the same polynomial in Q(q). The recursive definitions and final positive proposition match the manuscript and the original conjecture.",
+      "definitions": "The finite-type Cartan datum and normalized Gram form describe root coordinates, qFactor implements the source product, quad is the exact integer half-norm, J is equation (2), and Unimodal implements a finite sequence with a weak peak.",
+      "hypotheses": "The field is Q, the Lie algebra is split semisimple with normalized short roots, alpha has nonnegative integer coordinates, and q is an indeterminate. Finite-type positive definiteness and the integral Gram normalization encode the root-system domain.",
+      "reviewer": "site-review-6fZkrNXIJGg35lZgL9v3JJeI1yoMn-ex1HFWiZtySWs",
+      "scope": "The universal finite-type assertion of Conjecture 7.3 is the registered target. Conjectures 6.1, 7.1 and 7.2, the type-A restriction, and the other methodological and geometric questions receive separate source coordinates.",
+      "source_statement": "Conjecture 7.3 of arXiv:2502.10655v3, p. 21, asserts that the numerator (q)_alpha squared times J_alpha is unimodal in the general setup of p. 1."
+    },
+    "dependencies": "The definition uses Mathlib rational functions, polynomials, finite products and sums, and graph reachability. The paper supplies Definition 1.1 and Theorem 1.1. The solution separately imports the pinned TrureTuring declaration.",
+    "domains": "Every finite rank and normalized positive-definite symmetrizable Cartan matrix is admitted with nonnegative natural root-lattice coordinates. The standard classification gives the split semisimple root configurations.",
+    "nonvacuity": "The rank-one A1 datum and the fixed upstream rank-two C2 datum satisfy the finite-type conditions. The C2 counterexample lies within the quantified domain and challenges actual unimodality.",
+    "preparer": "site-publication-0ad586b465fcb8e46db4e720fd1c5ec35d20c396",
+    "reviewer": "site-review-6fZkrNXIJGg35lZgL9v3JJeI1yoMn-ex1HFWiZtySWs",
+    "source_sha256": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c",
+    "target_digest": "1ab99b8abf3c5700a1913f143465ba4c6bdb20f1ef6a2cf3ec2e97ca4fe26549"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antoine Labelle"
+    ],
+    "locator": "arXiv:2502.10655v3, §7, p. 21, Conjecture 7.3. The setup and recursion are in §1, p. 1, Definition 1.1 and equation (2).",
+    "path": "README.md",
+    "prior_credit": "Antoine Labelle posed Conjecture 7.3. The cited TrureTuring theorem refutes the all-types claim in type C₂ at α = 2α₁ + 2α₂, with α₁ short. The coefficients in degrees 2, 3 and 4 are 3, 2 and 5.",
+    "revision": "0ad586b465fcb8e46db4e720fd1c5ec35d20c396",
+    "sha256": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c"
+  },
+  "source_digest": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c",
+  "sources": {
+    "README.md": {
+      "sha256": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.RatFunc.AsPolynomial\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\nopen scoped BigOperators Polynomial\n\nstructure LabelleToda.CartanDatum (r : ℕ) where\n  cartan : Matrix (Fin r) (Fin r) ℤ\n  gram : Matrix (Fin r) (Fin r) ℤ\n  d : Fin r → ℕ\n  cartan_diagonal : ∀ i, cartan i i = 2\n  cartan_off_diagonal : ∀ i j, i ≠ j → cartan i j ≤ 0\n  cartan_zero : ∀ i j, cartan i j = 0 ↔ cartan j i = 0\n  gram_symmetric : ∀ i j, gram i j = gram j i\n  d_positive : ∀ i, 0 < d i\n  short_normalization : ∀ i, ∃ j,\n    (SimpleGraph.fromRel (fun i j => cartan i j ≠ 0)).Reachable i j ∧ d j = 1\n  finite_type : ∀ x : Fin r → ℚ, x ≠ 0 →\n    0 < ∑ i, ∑ j, x i * (gram i j : ℚ) * x j\n  normalized : ∀ i, gram i i = 2 * (d i : ℤ)\n  symmetrizes : ∀ i j, gram i j = (d i : ℤ) * cartan i j\n  gram_even : ∀ β : Fin r → ℤ, Even (∑ i, ∑ j, β i * gram i j * β j)\n\nprivate def LabelleToda.height {r : ℕ} (α : Fin r → ℕ) : ℕ := ∑ i, α i\n\nnoncomputable def LabelleToda.qFactor {r : ℕ} (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ) : RatFunc ℚ :=\n  ∏ i, ∏ j ∈ Finset.range (α i), (1 - RatFunc.X ^ (D.d i * (j + 1)))\n\n/-- The integer half supplied by evenness of the integral Gram quadratic form. -/\nnoncomputable def LabelleToda.quad {r : ℕ} (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ) : ℤ :=\n  (∑ i, ∑ j, (α i : ℤ) * (α j : ℤ) * D.gram i j) / 2\n\n/-- Definition 1.1, with the self-term moved to the left for nonzero α. -/\nnoncomputable def LabelleToda.J {r : ℕ} (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ) : RatFunc ℚ :=\n  by\n    classical\n    exact if α = 0 then 1 else\n      (1 - RatFunc.X ^ LabelleToda.quad D α)⁻¹ *\n      ∑ β ∈ Fintype.piFinset (fun i => Finset.range (α i + 1)),\n        if h : β ≤ α ∧ β ≠ α then\n          RatFunc.X ^ LabelleToda.quad D β / LabelleToda.qFactor D (α - β) * LabelleToda.J D β\n        else 0\ntermination_by LabelleToda.height α\ndecreasing_by\n  unfold LabelleToda.height\n  apply Finset.sum_lt_sum\n  · intro i _hi\n    exact h.1 i\n  · have hn : ∃ i, β i ≠ α i := by\n      by_contra hn\n      push Not at hn\n      exact h.2 (funext hn)\n    obtain ⟨i, hi⟩ := hn\n    exact ⟨i, Finset.mem_univ i, lt_of_le_of_ne (h.1 i) hi⟩\n\ndef LabelleToda.Unimodal (p : ℚ[X]) : Prop :=\n  ∃ m : ℕ, m ≤ p.natDegree ∧\n    (∀ i, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n    ∀ i, m ≤ i → i < p.natDegree → p.coeff (i + 1) ≤ p.coeff i\n\n/-- Labelle, arXiv:2502.10655v3, Conjecture 7.3, p. 21. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ) (D : LabelleToda.CartanDatum r) (α : Fin r → ℕ),\n    ∃ p : ℚ[X],\n      algebraMap ℚ[X] (RatFunc ℚ) p = LabelleToda.qFactor D α ^ 2 * LabelleToda.J D α ∧\n      LabelleToda.Unimodal p\n",
+    "state": "preparing",
+    "target_digest": "1ab99b8abf3c5700a1913f143465ba4c6bdb20f1ef6a2cf3ec2e97ca4fe26549"
+  },
+  "target_id": "proposition"
+}
