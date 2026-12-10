@@ -24,6 +24,30 @@
           "value": "原文定理 1.1 给出整系数分子，第 1 节指出其系数呈回文对称。猜想进一步要求系数满足峰值两侧的单调性。在 $A$ 型，猜想 6.1 提出的几何解释将通过硬 Lefschetz 定理推出单峰性。"
         }
       },
+      "review": {
+        "boundary_cases": "The rank-zero case and zero vector give numerator one. Empty Pochhammer products equal one, the self-term is excluded from nonzero recursion, and endpoint or plateau peaks satisfy the stated coefficient inequalities.",
+        "correspondence": {
+          "conclusion": "For every such datum and coordinate vector there is a rational polynomial identical to the prescribed numerator, whose coefficient sequence is weakly increasing and then weakly decreasing.",
+          "correspondence": "The source Theorem 1.1 provides integral polynomiality; the canonical embedding of Q[X] identifies the same polynomial in Q(q). The recursive definitions and final positive proposition match the manuscript and the original conjecture.",
+          "definitions": "The finite-type Cartan datum and normalized Gram form describe root coordinates, qFactor implements the source product, quad is the exact integer half-norm, J is equation (2), and Unimodal implements a finite sequence with a weak peak.",
+          "hypotheses": "The field is Q, the Lie algebra is split semisimple with normalized short roots, alpha has nonnegative integer coordinates, and q is an indeterminate. Finite-type positive definiteness and the integral Gram normalization encode the root-system domain.",
+          "reviewer": "site-review-6fZkrNXIJGg35lZgL9v3JJeI1yoMn-ex1HFWiZtySWs",
+          "scope": "The universal finite-type assertion of Conjecture 7.3 is the registered target. Conjectures 6.1, 7.1 and 7.2, the type-A restriction, and the other methodological and geometric questions receive separate source coordinates.",
+          "source_statement": "Conjecture 7.3 of arXiv:2502.10655v3, p. 21, asserts that the numerator (q)_alpha squared times J_alpha is unimodal in the general setup of p. 1."
+        },
+        "dependencies": "The definition uses Mathlib rational functions, polynomials, finite products and sums, and graph reachability. The paper supplies Definition 1.1 and Theorem 1.1. The solution separately imports the pinned TrureTuring declaration.",
+        "domains": "Every finite rank and normalized positive-definite symmetrizable Cartan matrix is admitted with nonnegative natural root-lattice coordinates. The standard classification gives the split semisimple root configurations.",
+        "evidence": {
+          "audit_sha256": "7b5a6203b9bcbb41a4e65096f70605791c935358bce8c894696d000b7646fb56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e6c7f52bceb80d9c18dbd95dbf9e860a3f7fe627a984bbd2f2a575d33dcb5155"
+        },
+        "nonvacuity": "The rank-one A1 datum and the fixed upstream rank-two C2 datum satisfy the finite-type conditions. The C2 counterexample lies within the quantified domain and challenges actual unimodality.",
+        "preparer": "site-publication-0ad586b465fcb8e46db4e720fd1c5ec35d20c396",
+        "reviewer": "site-review-6fZkrNXIJGg35lZgL9v3JJeI1yoMn-ex1HFWiZtySWs",
+        "source_sha256": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c",
+        "target_digest": "1ab99b8abf3c5700a1913f143465ba4c6bdb20f1ef6a2cf3ec2e97ca4fe26549"
+      },
       "source": {
         "authors": [
           "Antoine Labelle"
@@ -34,7 +58,7 @@
         "revision": "0ad586b465fcb8e46db4e720fd1c5ec35d20c396",
         "sha256": "79c2fab2c96cc4e07d979d91639a64d7f2fb9f6e0539210064c3e659cc10cf1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ab99b8abf3c5700a1913f143465ba4c6bdb20f1ef6a2cf3ec2e97ca4fe26549"
     }
   }
